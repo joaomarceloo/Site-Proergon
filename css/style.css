@@ -1,0 +1,1753 @@
+/* ==========================================================================
+   PROERGON UFC — FOLHA DE ESTILOS PRINCIPAL
+   ==========================================================================
+   ÍNDICE (use Ctrl + F para navegar):
+   01. FONTES E VARIÁVEIS (Cores, Fontes e Medidas)
+   02. RESET E ESTRUTURA BASE
+   03. CABEÇALHO E RODAPÉ GLOBAIS
+   04. COMPONENTES REUTILIZÁVEIS (Títulos, Etiquetas, Botões e Banners CTA)
+   05. PÁGINA 1: INÍCIO (index.html)
+   06. PÁGINA 2: SOBRE NÓS (sobre.html)
+   07. PÁGINA 3: NOSSAS AÇÕES (acoes.html)
+   08. PÁGINA 4: APRENDA CONOSCO (aprenda.html)
+   09. PÁGINA 5: CONTATO (contato.html)
+   10. RESPONSIVIDADE (Tablets e Celulares)
+   ========================================================================== */
+
+/* ==========================================================================
+   01. FONTES E VARIÁVEIS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Paleta Institucional */
+  --cor-verde-principal: #235347;
+  --cor-verde-claro: #8EB69B;
+  --cor-verde-salvia: #95AE91;
+  --cor-terracota: #D96B38;
+  --cor-azul-escuro: #16233B;
+  --cor-creme: #F4EFE6;
+  --cor-branco: #FFFFFF;
+  --cor-texto: #1E293B;
+  --cor-texto-suave: #475569;
+
+  /* Tipografia Oficial */
+  --fonte-titulo: 'Fraunces', serif;
+  --fonte-texto: 'Nunito', sans-serif;
+
+  /* Layout e Movimento */
+  --largura-maxima: 1140px;
+  --raio-borda: 12px;
+  --transicao: 0.3s ease;
+}
+
+/* ==========================================================================
+   02. RESET E ESTRUTURA BASE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--cor-creme);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   03. CABEÇALHO E RODAPÉ GLOBAIS
+   ========================================================================== */
+.header {
+  background-color: var(--cor-creme);
+  border-bottom: 1px solid rgba(22, 35, 59, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.header-content,
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo Oficial (Header e Footer) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo-img {
+  height: 48px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.logo:hover .logo-img {
+  transform: scale(1.03);
+  opacity: 0.92;
+}
+
+/* Menu de Navegação */
+.nav-list {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cor-azul-escuro);
+  letter-spacing: 0.5px;
+  transition: var(--transicao);
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.ativo {
+  color: var(--cor-terracota);
+}
+
+/* Rodapé */
+.footer {
+  background-color: var(--cor-creme);
+  border-top: 1px solid rgba(22, 35, 59, 0.1);
+  padding: 24px 0;
+  margin-top: auto;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transicao);
+}
+
+.social-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+}
+
+.social-icon.instagram:hover {
+  background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF);
+}
+
+.social-icon.tiktok:hover {
+  background-color: #0F172A;
+}
+
+.social-icon.facebook:hover {
+  background-color: #1877F2;
+}
+
+/* ==========================================================================
+   04. COMPONENTES REUTILIZÁVEIS (Títulos, Etiquetas, Botões e Banners CTA)
+   ========================================================================== */
+
+/* Títulos de Seção com Peso e Escala Unificados */
+.titulo-secao,
+.cabecalho-editorial h2,
+.missao-chamada h1,
+.acoes-hero-conteudo h1,
+.metodo-topo h2,
+.aprenda-topo h1,
+.contato-topo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.titulo-secao {
+  text-align: center;
+}
+
+.titulo-secao.claro {
+  color: var(--cor-creme);
+}
+
+.titulo-secao.escuro {
+  color: var(--cor-azul-escuro);
+}
+
+/* Cabeçalhos Editoriais */
+.cabecalho-editorial {
+  margin-bottom: 48px;
+}
+
+.cabecalho-editorial.sem-margem {
+  margin-bottom: 0;
+}
+
+.cabecalho-editorial.centralizado {
+  text-align: center;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cabecalho-editorial h2 {
+  color: var(--cor-branco);
+}
+
+.cabecalho-editorial p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Etiquetas de Abertura de Seção */
+.tag-secao,
+.tag-secao-escura,
+.badge-institucional {
+  display: inline-block;
+  font-family: var(--fonte-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.tag-secao {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--cor-branco);
+}
+
+.tag-secao-escura,
+.badge-institucional {
+  background-color: rgba(35, 83, 71, 0.12);
+  color: var(--cor-verde-principal);
+}
+
+/* Selo Numérico (usado em Sobre e Nossas Ações) */
+.pilar-numero {
+  font-family: var(--fonte-titulo);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  background-color: var(--cor-terracota);
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Sistema Único de Botões Clicáveis (CTAs) */
+.btn,
+.btn-cta-claro,
+.btn-baixar,
+.btn-email-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(22, 35, 59, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Botões Verdes (Home: Conhecer o Projeto e Acessar Cartilhas) */
+.btn-primario,
+.btn-secundario {
+  background-color: var(--cor-verde-principal);
+  color: var(--cor-branco);
+  border-color: var(--cor-verde-principal);
+}
+
+.btn-primario:hover,
+.btn-secundario:hover {
+  background-color: var(--cor-azul-escuro);
+  border-color: var(--cor-azul-escuro);
+  color: var(--cor-branco);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(22, 35, 59, 0.22);
+}
+
+/* Botões Terracota (Destaque sobre fundos escuros) */
+.btn-terracota,
+.btn-cta-claro,
+.btn-baixar {
+  background-color: var(--cor-terracota);
+  color: var(--cor-branco);
+  border-color: var(--cor-terracota);
+}
+
+.btn-terracota {
+  margin-top: 16px;
+}
+
+.btn-terracota:hover,
+.btn-cta-claro:hover,
+.btn-baixar:hover {
+  background-color: var(--cor-creme);
+  color: var(--cor-azul-escuro);
+  border-color: var(--cor-creme);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Banners CTA Unificados (Rodapé das páginas Sobre e Nossas Ações) */
+.parceiros-cta,
+.acoes-cta {
+  background-color: var(--cor-azul-escuro);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+.parceiros-cta-texto {
+  max-width: 680px;
+}
+
+.parceiros-cta-texto h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  margin-bottom: 8px;
+}
+
+.parceiros-cta-texto p {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   05. PÁGINA 1: INÍCIO (index.html)
+   ========================================================================== */
+
+/* 5.1 Hero (Capa) */
+.hero {
+  padding: 64px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-texto h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--cor-azul-escuro);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero-texto h1 span {
+  color: var(--cor-terracota);
+}
+
+.hero-subtitulo {
+  font-size: 1.35rem;
+  color: var(--cor-verde-principal);
+  font-weight: 500;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.hero-acoes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Painel Verde Sálvia com a Logo Principal */
+.hero-logo-box {
+  background-color: var(--cor-verde-salvia);
+  border: 1px solid rgba(35, 83, 71, 0.15);
+  border-radius: 28px 12px 28px 12px;
+  padding: 44px;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 44px rgba(35, 83, 71, 0.16);
+}
+
+.hero-logo-box img {
+  max-width: 100%;
+  max-height: 290px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* 5.2 Letreiro de Palavras-Chave + Tooltips */
+.faixa-palavras {
+  background-color: var(--cor-terracota);
+  color: var(--cor-creme);
+  padding: 18px 0;
+  overflow-x: clip; /* Impede barra horizontal sem cortar o balão que sobe */
+  position: relative;
+  z-index: 20;
+}
+
+.faixa-letreiro {
+  display: flex;
+  width: max-content;
+  animation: letreiroContinuo 42s linear infinite;
+}
+
+.faixa-letreiro:hover {
+  animation-play-state: paused;
+}
+
+.faixa-trilho {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.faixa-trilho .separador {
+  opacity: 0.55;
+}
+
+.palavra-item {
+  position: relative;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: var(--transicao);
+}
+
+.palavra-item:hover {
+  background-color: rgba(22, 35, 59, 0.2);
+}
+
+.palavra-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  width: 340px;
+  max-width: 85vw;
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-creme);
+  font-family: var(--fonte-texto);
+  font-weight: 400;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transicao);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.palavra-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: var(--cor-azul-escuro) transparent transparent transparent;
+}
+
+.palavra-item:hover .palavra-tooltip,
+.palavra-item:focus .palavra-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes letreiroContinuo {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 5.3 Seção Programa + Simulador Rápido de Postura */
+.secao-programa {
+  background-color: var(--cor-verde-principal);
+  color: var(--cor-creme);
+  padding: 80px 0;
+}
+
+.secao-programa .titulo-secao,
+.secao-programa .cabecalho-editorial {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 20px;
+}
+
+.programa-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.programa-texto p {
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  opacity: 0.95;
+}
+
+/* Card Interativo do Simulador (CSS Puro via input radio) */
+.simulador-card {
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.simulador-radio {
+  display: none;
+}
+
+.simulador-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.simulador-header h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--cor-azul-escuro);
+}
+
+.simulador-header p {
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+.badge-status {
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+  display: none;
+}
+
+.status-ideal,
+.status-risco {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.simulador-palco {
+  background-color: #F2F6F4;
+  border: 1px solid rgba(35, 83, 71, 0.12);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.svg-postura {
+  width: 100%;
+  max-height: 150px;
+  display: none;
+  margin: 0 auto 10px;
+}
+
+.simulador-aviso {
+  background-color: var(--cor-branco);
+  border: 1px solid rgba(22, 35, 59, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--cor-azul-escuro);
+  display: none;
+}
+
+.simulador-botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-simulador {
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #E6ECE9;
+  color: var(--cor-azul-escuro);
+  cursor: pointer;
+  transition: var(--transicao);
+  user-select: none;
+}
+
+.btn-simulador:hover {
+  background-color: #D8E3DD;
+}
+
+/* Alternância dos estados do simulador (ambos ficam terracota ao selecionar) */
+#postura-correta:checked ~ .simulador-header .status-ideal,
+#postura-correta:checked ~ .simulador-palco .svg-correta,
+#postura-correta:checked ~ .simulador-palco .aviso-correta,
+#postura-sobrecarga:checked ~ .simulador-header .status-risco,
+#postura-sobrecarga:checked ~ .simulador-palco .svg-sobrecarga,
+#postura-sobrecarga:checked ~ .simulador-palco .aviso-sobrecarga {
+  display: block;
+}
+
+#postura-correta:checked ~ .simulador-botoes .label-correta,
+#postura-sobrecarga:checked ~ .simulador-botoes .label-sobrecarga {
+  background-color: var(--cor-terracota);
+  color: var(--cor-branco);
+  box-shadow: 0 6px 14px rgba(217, 107, 56, 0.28);
+}
+
+/* 5.4 Seção Instituições Parceiras (Home) */
+.secao-parceiros-home {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.secao-parceiros-home .titulo-secao {
+  margin-bottom: 16px;
+}
+
+.subtitulo-secao {
+  margin-top: 0;
+  margin-bottom: 40px;
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+}
+
+.parceiros-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.card-logo-parceiro {
+  background-color: var(--cor-branco);
+  border: 1px solid rgba(22, 35, 59, 0.08);
+  border-radius: var(--raio-borda);
+  height: 140px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: var(--transicao);
+}
+
+.card-logo-parceiro:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-terracota);
+  box-shadow: 0 10px 24px rgba(22, 35, 59, 0.08);
+}
+
+.card-logo-parceiro img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   06. PÁGINA 2: SOBRE NÓS (sobre.html)
+   ========================================================================== */
+
+/* 6.1 Missão e Identidade Institucional */
+.secao-missao {
+  background-color: var(--cor-terracota);
+  color: var(--cor-creme);
+  padding: 88px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.secao-missao::before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.missao-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.missao-chamada h1 {
+  color: var(--cor-branco);
+  margin-bottom: 16px;
+}
+
+.missao-vinculo {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.94);
+  margin-bottom: 28px;
+  max-width: 400px;
+  line-height: 1.55;
+}
+
+/* Lista "Para quem desenvolvemos nossas atividades" */
+.publico-bloco {
+  background-color: rgba(22, 35, 59, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 400px;
+}
+
+.publico-bloco h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--cor-creme);
+  margin-bottom: 12px;
+}
+
+.publico-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.publico-tags li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cor-branco);
+  line-height: 1.45;
+  cursor: default;
+}
+
+.publico-tags li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--cor-creme);
+  opacity: 0.85;
+}
+
+.missao-citacao-card {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 40px 44px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.icone-aspas {
+  width: 38px;
+  height: 30px;
+  color: var(--cor-azul-escuro);
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+
+.missao-textos-oficiais p {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.94);
+  margin-bottom: 18px;
+}
+
+.missao-textos-oficiais p:last-child {
+  margin-bottom: 0;
+}
+
+.missao-textos-oficiais .missao-destaque {
+  font-size: 1.06rem;
+  color: var(--cor-branco);
+}
+
+/* 6.2 Eixos de Atuação (Grid 2x2) */
+.secao-atuacao {
+  background-color: var(--cor-verde-principal);
+  color: var(--cor-creme);
+  padding: 88px 0;
+}
+
+.eixos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.eixo-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 32px 30px;
+  transition: var(--transicao);
+  display: flex;
+  flex-direction: column;
+}
+
+.eixo-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-4px);
+}
+
+.eixo-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.eixo-topo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  line-height: 1.2;
+}
+
+.eixo-lema {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-verde-claro);
+  margin-top: 3px;
+}
+
+.eixo-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eixo-lista li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.eixo-lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--cor-terracota);
+}
+
+/* 6.3 Equipe */
+.secao-equipe {
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-creme);
+  padding: 88px 0;
+}
+
+.equipe-topo-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.equipe-texto-card p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.6;
+}
+
+.equipe-moldura-glass {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.equipe-foto-container {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.equipe-foto-container img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* 6.4 Faixa de Convite (CTA Final da Página Sobre) */
+.secao-parceiros-sobre {
+  background-color: var(--cor-terracota);
+  color: var(--cor-branco);
+  padding: 72px 0;
+}
+
+/* ==========================================================================
+   07. PÁGINA 3: NOSSAS AÇÕES (acoes.html)
+   ========================================================================== */
+
+/* 7.1 Abertura */
+.acoes-hero {
+  background-color: var(--cor-verde-principal);
+  color: var(--cor-creme);
+  padding: 80px 0;
+  text-align: center;
+}
+
+.acoes-hero-conteudo {
+  max-width: 760px;
+}
+
+.acoes-hero-conteudo h1 {
+  color: var(--cor-branco);
+  margin-bottom: 16px;
+}
+
+.acoes-hero-conteudo p {
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+}
+
+/* 7.2 Nosso Método de Trabalho */
+.secao-metodo {
+  background-color: var(--cor-creme);
+  padding: 88px 0;
+}
+
+.metodo-topo {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.metodo-topo h2 {
+  color: var(--cor-azul-escuro);
+  margin-bottom: 10px;
+}
+
+.metodo-topo p {
+  color: var(--cor-texto-suave);
+  font-size: 1.02rem;
+}
+
+.metodo-passos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.metodo-card {
+  background-color: var(--cor-branco);
+  border: 1px solid rgba(22, 35, 59, 0.08);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 24px rgba(22, 35, 59, 0.05);
+  transition: var(--transicao);
+}
+
+.metodo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(22, 35, 59, 0.1);
+}
+
+.metodo-etapa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(35, 83, 71, 0.12);
+  color: var(--cor-verde-principal);
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.metodo-card h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--cor-azul-escuro);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.metodo-card p {
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.55;
+}
+
+.metodo-citacao {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: rgba(35, 83, 71, 0.08);
+  padding: 20px 28px;
+  border-radius: 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-azul-escuro);
+  line-height: 1.5;
+}
+
+/* 7.3 Formatos de Colaboração */
+.secao-formatos {
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-creme);
+  padding: 88px 0;
+}
+
+.formatos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.formato-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: var(--transicao);
+}
+
+.formato-card:hover {
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.formato-card h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  margin-bottom: 6px;
+}
+
+.formato-card p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.55;
+}
+
+.formatos-rodape {
+  text-align: center;
+  margin-top: 36px;
+  font-family: var(--fonte-titulo);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cor-verde-claro);
+}
+
+/* 7.4 Galeria de Ações em Campo e Instituições Beneficiadas */
+.secao-pratica {
+  background-color: var(--cor-terracota);
+  color: var(--cor-branco);
+  padding: 88px 0;
+}
+
+.galeria-acoes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.acao-foto-card {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  transition: var(--transicao);
+}
+
+.acao-foto-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.acao-foto-slot {
+  aspect-ratio: 4 / 3;
+  background-color: rgba(22, 35, 59, 0.22);
+  overflow: hidden;
+}
+
+.acao-foto-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.acao-foto-card:hover .acao-foto-slot img {
+  transform: scale(1.04);
+}
+
+.acao-foto-legenda {
+  padding: 20px 22px;
+}
+
+.acao-foto-legenda strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  color: var(--cor-branco);
+  margin-bottom: 6px;
+}
+
+.acao-foto-legenda span {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+/* Vitrine das Instituições Beneficiadas */
+.beneficiadas-bloco {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  padding: 36px 32px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.beneficiadas-bloco h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  margin-bottom: 24px;
+}
+
+.beneficiadas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.beneficiada-item {
+  background-color: var(--cor-creme);
+  color: var(--cor-azul-escuro);
+  height: 115px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transicao);
+}
+
+.beneficiada-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.beneficiada-item img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   08. PÁGINA 4: APRENDA CONOSCO (aprenda.html)
+   ========================================================================== */
+.secao-aprenda {
+  background-color: var(--cor-verde-principal);
+  color: var(--cor-creme);
+  padding: 88px 0;
+  min-height: calc(100vh - 140px);
+}
+
+.aprenda-topo h1 {
+  color: var(--cor-branco);
+  margin-bottom: 16px;
+}
+
+.aprenda-topo p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.6;
+}
+
+.materiais-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.material-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 36px;
+  align-items: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+  transition: var(--transicao);
+}
+
+.material-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Moldura Vertical das Capas dos Manuais (Proporção 3:4) */
+.material-capa {
+  width: 185px;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--cor-creme);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  margin: 0 auto;
+  flex-shrink: 0;
+  transition: var(--transicao);
+}
+
+.material-card:hover .material-capa {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--cor-terracota);
+}
+
+.material-capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.material-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge-material {
+  background-color: rgba(217, 107, 56, 0.22);
+  border: 1px solid rgba(217, 107, 56, 0.5);
+  color: #FFD8C7;
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+
+.tempo-leitura {
+  font-size: 0.85rem;
+  color: var(--cor-verde-claro);
+  font-weight: 600;
+}
+
+.material-conteudo h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-branco);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.material-conteudo p {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.btn-baixar svg {
+  width: 18px;
+  height: 18px;
+  transition: var(--transicao);
+}
+
+.btn-baixar:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   09. PÁGINA 5: CONTATO (contato.html)
+   ========================================================================== */
+.secao-contato {
+  padding: 72px 0 88px;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+}
+
+.contato-topo {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.contato-topo h1 {
+  color: var(--cor-azul-escuro);
+  margin-bottom: 16px;
+}
+
+.contato-topo p {
+  font-size: 1.05rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+}
+
+.contato-card-externo {
+  background-color: var(--cor-terracota);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 32px;
+  box-shadow: 0 24px 48px rgba(217, 107, 56, 0.25);
+}
+
+.contato-card-interno {
+  border: 2.5px solid var(--cor-creme);
+  border-radius: 22px;
+  padding: 48px 40px;
+  text-align: center;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+
+.contato-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pilula-contato {
+  background-color: var(--cor-creme);
+  padding: 10px 48px;
+  border-radius: 50px;
+  min-width: 280px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.pilula-contato h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--cor-azul-escuro);
+  letter-spacing: 1px;
+}
+
+.link-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--cor-azul-escuro);
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 14px 28px;
+  border-radius: 16px;
+  transition: var(--transicao);
+}
+
+.link-email:hover {
+  background-color: var(--cor-creme);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.icone-email {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.email-acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-email-acao {
+  font-size: 0.92rem;
+  padding: 12px 24px;
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-branco);
+  border-color: var(--cor-azul-escuro);
+}
+
+.btn-email-acao:hover {
+  background-color: var(--cor-creme);
+  color: var(--cor-azul-escuro);
+  border-color: var(--cor-creme);
+  transform: translateY(-2px);
+}
+
+.divisor-contato {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 40px 0;
+}
+
+.redes-subtitulo {
+  color: var(--cor-creme);
+  font-size: 0.98rem;
+  margin-bottom: 24px;
+}
+
+.redes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+}
+
+.rede-card {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  transition: var(--transicao);
+  backdrop-filter: blur(6px);
+}
+
+.rede-card:hover {
+  background-color: var(--cor-creme);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+  align-items: center;
+}
+
+.rede-icone {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-branco);
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.rede-icone svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rede-card.instagram .rede-icone {
+  background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF);
+}
+
+.rede-card.tiktok .rede-icone {
+  background-color: #0F172A;
+}
+
+.rede-card.facebook .rede-icone {
+  background-color: #1877F2;
+}
+
+.rede-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.rede-info strong {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  color: var(--cor-branco);
+  transition: var(--transicao);
+  align-items: center;
+}
+
+.rede-info span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  transition: var(--transicao);
+  align-items: center;
+}
+
+.rede-card:hover .rede-info strong,
+.rede-card:hover .rede-info span {
+  color: var(--cor-azul-escuro);
+}
+
+.contato-localizacao {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cor-verde-principal);
+}
+
+/* ==========================================================================
+   10. RESPONSIVIDADE (Tablets e Celulares)
+   ========================================================================== */
+
+/* Tablets e Telas Médias */
+@media (max-width: 960px) {
+  .metodo-passos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria-acoes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .missao-grid,
+  .eixos-grid,
+  .equipe-topo-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .missao-citacao-card {
+    padding: 28px 24px;
+  }
+
+  .publico-bloco,
+  .missao-vinculo {
+    max-width: 100%;
+  }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+  /* Cabeçalho e Logos */
+  .header-content {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .logo-img {
+    height: 40px;
+  }
+
+  .nav-list {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Home */
+  .hero-grid,
+  .programa-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-texto h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero-logo-box {
+    min-height: 240px;
+    padding: 28px;
+  }
+
+  .hero-logo-box img {
+    max-height: 200px;
+  }
+
+  .parceiros-home-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+
+  /* Banners CTA */
+  .parceiros-cta,
+  .acoes-cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  /* Nossas Ações */
+  .metodo-passos,
+  .formatos-grid,
+  .beneficiadas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Aprenda */
+  .material-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 24px;
+    gap: 24px;
+  }
+
+  .material-capa {
+    width: 170px;
+  }
+
+  .material-meta {
+    justify-content: center;
+  }
+
+  /* Contato */
+  .contato-card-interno {
+    padding: 32px 20px;
+  }
+
+  .pilula-contato {
+    min-width: 100%;
+    padding: 10px 24px;
+  }
+
+  .link-email {
+    font-size: 1.15rem;
+    padding: 12px 18px;
+    word-break: break-all;
+  }
+
+  .redes-grid {
+    grid-template-columns: 1fr;
+  }
+}
